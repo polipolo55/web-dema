@@ -301,6 +301,9 @@ module.exports = (db) => {
         }
     });
 
+    const blogAdminRouter = require('./blogAdmin')(db);
+    router.use(blogAdminRouter);
+
     const adminUploadsRouter = require('./admin')(db);
     router.use(adminUploadsRouter);
 

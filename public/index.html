@@ -15,8 +15,8 @@
     <meta name="twitter:description" content="Demà, rock català de Sant Andreu de Barcelona." />
     <meta name="twitter:image" content="https://demabcn.cat/assets/logo.png" />
     <link rel="stylesheet" href="css/98.css?v=20260416" />
-    <link rel="stylesheet" href="css/styles.css?v=20260416" />
-    <link rel="stylesheet" href="css/mobile.css?v=20260416" />
+    <link rel="stylesheet" href="css/styles.css?v=20260808" />
+    <link rel="stylesheet" href="css/mobile.css?v=20260808" />
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
   </head>
   <body>
@@ -72,6 +72,12 @@
         <div class="desktop-icon" data-window="music">
           <div class="icon-image music-icon"></div>
           <div class="icon-label">Discografia</div>
+        </div>
+
+        <!-- Blog Icon -->
+        <div class="desktop-icon" data-window="blog">
+          <div class="icon-image blog-icon"></div>
+          <div class="icon-label">El Blog</div>
         </div>
 
         <!-- Player Icon -->
@@ -206,6 +212,42 @@
           </div>
         </div>
         <div class="window-body" id="lyricsContent"></div>
+      </div>
+
+      <!-- Blog Window -->
+      <div
+        id="blogWindow"
+        class="window"
+        data-title="El Blog"
+        style="display: none"
+      >
+        <div class="title-bar">
+          <div class="title-bar-text">El Blog</div>
+          <div class="title-bar-controls">
+            <button aria-label="Minimitzar">–</button>
+            <button aria-label="Tancar">×</button>
+          </div>
+        </div>
+        <div class="window-body" id="blogContent">
+          <p class="window-text">Carregant entrades...</p>
+        </div>
+      </div>
+
+      <!-- Blog Post Detail Window -->
+      <div
+        id="blogPostWindow"
+        class="window"
+        data-title="Entrada del blog"
+        style="display: none"
+      >
+        <div class="title-bar">
+          <div class="title-bar-text" id="blogPostWindowTitle">El Blog</div>
+          <div class="title-bar-controls">
+            <button aria-label="Minimitzar">–</button>
+            <button aria-label="Tancar">×</button>
+          </div>
+        </div>
+        <div class="window-body" id="blogPostContent"></div>
       </div>
 
       <!-- DemAmp Music Player Window -->
@@ -601,6 +643,10 @@
                 <img src="assets/music-icon.svg" class="start-item-icon" alt="Música">
                 <span>Discografia</span>
               </div>
+              <div class="start-menu-item" data-action="window:blog">
+                <img src="assets/directory_fonts_shortcut-4.png" class="start-item-icon" alt="El Blog">
+                <span>El Blog</span>
+              </div>
               <div class="start-menu-item" data-action="window:gallery">
                 <div class="icon-image gallery-icon start-item-icon"></div>
                 <span>Galeria</span>
@@ -650,8 +696,8 @@
       </div>
     </div>
 
-    <script src="js/script.js?v=20260416"></script>
-    <script src="js/mobile.js?v=20260416"></script>
+    <script src="js/script.js?v=20260808"></script>
+    <script src="js/mobile.js?v=20260808"></script>
     <script src="js/band-data-loader.js?v=20260416"></script>
     <script type="application/ld+json">
     {

@@ -10,6 +10,7 @@ const gallery = require('./gallery');
 const settings = require('./settings');
 const releases = require('./releases');
 const songs = require('./songs');
+const blog = require('./blog');
 
 /**
  * Create and initialize the database connection, run schema and migrations,
@@ -22,6 +23,7 @@ async function createDb() {
         await fs.mkdir(config.uploads.galleryPath, { recursive: true });
         await fs.mkdir(config.uploads.tracksPath, { recursive: true });
         await fs.mkdir(config.uploads.coversPath, { recursive: true });
+        await fs.mkdir(config.uploads.blogImagesPath, { recursive: true });
     }
 
     const db = new Database(dbPath);
@@ -123,6 +125,12 @@ async function createDb() {
         setSongAudio: (id, data) => songs.setSongAudio(db, id, data),
         clearSongAudio: (id) => songs.clearSongAudio(db, id),
         reorderPlayerSong: (songId, targetIndex) => songs.reorderPlayerSong(db, songId, targetIndex),
+
+        getBlogPosts: (options) => blog.getBlogPosts(db, options),
+        getBlogPostById: (id, options) => blog.getBlogPostById(db, id, options),
+        addBlogPost: (data) => blog.addBlogPost(db, data),
+        updateBlogPost: (id, data) => blog.updateBlogPost(db, id, data),
+        deleteBlogPost: (id) => blog.deleteBlogPost(db, id),
 
         close() {
             if (db) db.close();

@@ -37,6 +37,10 @@ function inferDefaultCoversPath(nodeEnv) {
     return nodeEnv === 'production' ? '/app/data/covers' : './public/assets/covers';
 }
 
+function inferDefaultBlogImagesPath(nodeEnv) {
+    return nodeEnv === 'production' ? '/app/data/blog' : './public/assets/blog';
+}
+
 function buildConfig() {
     const nodeEnv = process.env.NODE_ENV || 'development';
 
@@ -63,7 +67,8 @@ function buildConfig() {
         uploads: {
             galleryPath: process.env.GALLERY_PATH || inferDefaultGalleryPath(nodeEnv),
             tracksPath: process.env.TRACKS_PATH || inferDefaultTracksPath(nodeEnv),
-            coversPath: process.env.COVERS_PATH || inferDefaultCoversPath(nodeEnv)
+            coversPath: process.env.COVERS_PATH || inferDefaultCoversPath(nodeEnv),
+            blogImagesPath: process.env.BLOG_IMAGES_PATH || inferDefaultBlogImagesPath(nodeEnv)
         },
         rateLimit: {
             windowMs: parseInteger(process.env.RATE_LIMIT_WINDOW_MS, 60 * 1000),

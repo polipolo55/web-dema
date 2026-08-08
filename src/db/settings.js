@@ -7,7 +7,7 @@ function getDefaultWindowConfig() {
 
 const ALLOWED_WINDOW_IDS = new Set([
     'about', 'music', 'player', 'tour', 'contact', 'gallery', 'countdown',
-    'recycle', 'video', 'testelis'
+    'recycle', 'video', 'testelis', 'blog'
 ]);
 
 /**
@@ -252,7 +252,7 @@ function saveBandInfoBase(db, data) {
 
 // --- Mobile Config ---
 
-const DEFAULT_MOBILE_WINDOWS = ['countdown', 'tour', 'about', 'music', 'video', 'gallery', 'contact'];
+const DEFAULT_MOBILE_WINDOWS = ['countdown', 'tour', 'about', 'music', 'blog', 'video', 'gallery', 'contact'];
 
 function getDefaultMobileConfig() {
     return {
@@ -300,7 +300,13 @@ function getMobileConfig(db) {
         return defaults;
     }
     try {
-        return normalizeMobileConfig(JSON.parse(row.value));
+        const parsed = normalizeMobileConfig(JSON.parse(row.value));
+        if (!parsed.mobileWindowOrder.includes('blog')) {
+            parsed.mobileWindows.push('blog');
+            parsed.mobileWindowOrder.push('blog');
+            return saveMobileConfig(db, parsed);
+        }
+        return parsed;
     } catch {
         const defaults = getDefaultMobileConfig();
         saveMobileConfig(db, defaults);

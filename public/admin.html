@@ -169,6 +169,46 @@
         .admin-view.active {
             display: block;
         }
+        .blog-editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .blog-editor-toolbar button {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+        #blogBodyInput {
+            width: 100%;
+            min-height: 260px;
+            padding: 8px;
+            box-sizing: border-box;
+            font: 14px/1.45 Consolas, monospace;
+        }
+        .blog-editor-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+        .blog-preview {
+            min-height: 260px;
+            padding: 10px;
+            border: 1px solid #bbb;
+            background: #fafafa;
+            overflow-wrap: anywhere;
+        }
+        .blog-image-preview {
+            max-width: 260px;
+            max-height: 180px;
+            object-fit: contain;
+            display: none;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+        }
+        @media (max-width: 700px) {
+            .blog-editor-grid { grid-template-columns: 1fr; }
+        }
         .window-checkbox-row label {
             display: inline-flex;
             align-items: center;
@@ -228,6 +268,7 @@
     <div class="admin-tabs" id="adminTabs">
         <button type="button" class="admin-tab" data-view="view-tours" onclick="switchAdminView('view-tours')">Concerts</button>
         <button type="button" class="admin-tab" data-view="view-discography" onclick="switchAdminView('view-discography')">Discografia</button>
+        <button type="button" class="admin-tab" data-view="view-blog" onclick="switchAdminView('view-blog')">El Blog</button>
         <button type="button" class="admin-tab" data-view="view-band" onclick="switchAdminView('view-band')">Banda & Vídeo</button>
         <button type="button" class="admin-tab" data-view="view-windows" onclick="switchAdminView('view-windows')">Finestres</button>
         <button type="button" class="admin-tab" data-view="view-gallery" onclick="switchAdminView('view-gallery')">Galeria</button>
@@ -276,6 +317,61 @@
         <div id="playerOrderList"></div>
     </div>
 
+    <div class="form-section admin-view" id="view-blog">
+        <h2>El Blog</h2>
+        <form id="blogForm" onsubmit="return false;">
+            <input type="hidden" id="blogIdInput">
+            <div class="form-row">
+                <label for="blogTitleInput">Títol:</label>
+                <input type="text" id="blogTitleInput" maxlength="200" required>
+            </div>
+            <div class="form-row">
+                <label for="blogAuthorInput">Autor:</label>
+                <input type="text" id="blogAuthorInput" maxlength="120" required>
+            </div>
+            <div class="form-row">
+                <label for="blogPublishedAtInput">Data de publicació:</label>
+                <input type="datetime-local" id="blogPublishedAtInput">
+                <small>Si ho deixes buit, s’assignarà automàticament en publicar.</small>
+            </div>
+            <div class="form-row">
+                <label for="blogImageInput">Imatge destacada (opcional):</label>
+                <input type="file" id="blogImageInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif">
+                <img id="blogImagePreview" class="blog-image-preview" alt="Previsualització de la imatge">
+                <label id="blogRemoveImageRow" style="display:none; margin-top:8px; font-weight:normal;">
+                    <input type="checkbox" id="blogRemoveImageInput"> Eliminar la imatge actual
+                </label>
+            </div>
+            <div class="form-row">
+                <label for="blogBodyInput">Contingut en Markdown:</label>
+                <div class="blog-editor-toolbar" id="blogEditorToolbar">
+                    <button type="button" data-markdown="bold"><strong>Negreta</strong></button>
+                    <button type="button" data-markdown="italic"><em>Cursiva</em></button>
+                    <button type="button" data-markdown="heading">Títol</button>
+                    <button type="button" data-markdown="link">Enllaç</button>
+                    <button type="button" data-markdown="list">Llista</button>
+                    <button type="button" data-markdown="quote">Citació</button>
+                    <button type="button" data-markdown="code">Codi</button>
+                </div>
+                <div class="blog-editor-grid">
+                    <textarea id="blogBodyInput" maxlength="100000" required></textarea>
+                    <div>
+                        <strong>Previsualització</strong>
+                        <div id="blogMarkdownPreview" class="blog-preview">La previsualització apareixerà aquí.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <label><input type="checkbox" id="blogPublishedInput"> Publicada</label>
+            </div>
+            <button type="button" id="saveBlogBtn">Crear entrada</button>
+            <button type="button" id="cancelBlogBtn">Cancel·lar</button>
+        </form>
+        <hr>
+        <h3>Entrades</h3>
+        <div id="blogPostsList"><p>Carregant entrades...</p></div>
+    </div>
+
     <div class="form-section admin-view" id="view-windows">
         <h2>Finestres a l'Inici</h2>
         <p>Selecciona quines finestres s'obren automàticament quan arrenca la web.</p>
@@ -286,6 +382,7 @@
             <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_video"> Vídeo</label></div>
             <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_testelis"> T'estelis</label></div>
             <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_music"> Discografia</label></div>
+            <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_blog"> El Blog</label></div>
             <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_contact"> Contacte</label></div>
             <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_gallery"> Galeria</label></div>
             <div class="form-row window-checkbox-row"><label><input type="checkbox" id="startupWindow_recycle"> Paperera</label></div>
@@ -649,6 +746,7 @@
     <script src="/js/admin/admin-common.js?v=20260416"></script>
     <script src="/js/admin/songs-admin.js"></script>
     <script src="/js/admin/releases-admin.js"></script>
+    <script src="/js/admin/blog-admin.js"></script>
     <script>
         let tours = [];
 
@@ -731,6 +829,7 @@
             about: 'Sobre Demà',
             tour: 'Concerts',
             music: 'Discografia',
+            blog: 'El Blog',
             video: 'Vídeo',
             player: 'Reproductor',
             contact: 'Contacte',
@@ -741,14 +840,14 @@
         };
 
         const allMobileWindowIds = [
-            'countdown', 'tour', 'about', 'music', 'video',
+            'countdown', 'tour', 'about', 'music', 'blog', 'video',
             'player', 'gallery', 'contact', 'recycle',
             'testelis'
         ];
 
         let mobileConfigState = {
-            mobileWindows: ['countdown', 'tour', 'about', 'music', 'video', 'gallery', 'contact'],
-            mobileWindowOrder: ['countdown', 'tour', 'about', 'music', 'video', 'gallery', 'contact']
+            mobileWindows: ['countdown', 'tour', 'about', 'music', 'blog', 'video', 'gallery', 'contact'],
+            mobileWindowOrder: ['countdown', 'tour', 'about', 'music', 'blog', 'video', 'gallery', 'contact']
         };
 
         function renderMobileWindowsList() {
@@ -859,6 +958,7 @@
             'video',
             'testelis',
             'music',
+            'blog',
             'contact',
             'gallery',
             'recycle',
@@ -876,6 +976,7 @@
             { id: 'video',     name: 'Vídeo' },
             { id: 'testelis',  name: "T'estelis" },
             { id: 'music',     name: 'Discografia' },
+            { id: 'blog',      name: 'El Blog' },
             { id: 'contact',   name: 'Contacte' },
             { id: 'gallery',   name: 'Galeria' },
             { id: 'recycle',   name: 'Paperera' },

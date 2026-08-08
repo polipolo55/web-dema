@@ -16,3 +16,6 @@ Thumbs.db
 data/band.db
 data/band.db-shm
 data/band.db-wal
+
+# Runtime blog uploads
+public/assets/blog/

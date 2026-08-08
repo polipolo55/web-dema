@@ -60,8 +60,8 @@ class DemaMobile {
         }
         if (!this.mobileConfig) {
             this.mobileConfig = {
-                mobileWindows: ['countdown', 'tour', 'about', 'music', 'video', 'gallery', 'contact'],
-                mobileWindowOrder: ['countdown', 'tour', 'about', 'music', 'video', 'gallery', 'contact']
+                mobileWindows: ['countdown', 'tour', 'about', 'music', 'blog', 'video', 'gallery', 'contact'],
+                mobileWindowOrder: ['countdown', 'tour', 'about', 'music', 'blog', 'video', 'gallery', 'contact']
             };
         }
     }
@@ -258,6 +258,16 @@ class DemaMobile {
             if (section) {
                 this.processMobileSection(section);
                 mobileContent.appendChild(section);
+                if (windowId === 'blog' && window.demaOS?.loadBlogPosts) {
+                    const sharedPostId = typeof getSharedBlogPostId === 'function'
+                        ? getSharedBlogPostId()
+                        : null;
+                    if (sharedPostId) {
+                        window.demaOS.openBlogPost(sharedPostId, { updateHistory: false });
+                    } else {
+                        window.demaOS.loadBlogPosts();
+                    }
+                }
             }
         });
 

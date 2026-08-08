@@ -313,6 +313,9 @@ body::before {
 .music-icon {
   background-image: url("../assets/cd_audio_cd_a-3.png");
 }
+.blog-icon {
+  background-image: url("../assets/directory_fonts_shortcut-4.png");
+}
 .tour-icon {
   background-image: url("../assets/calendar-0.png");
 }
@@ -427,6 +430,8 @@ a, .ticket-link, .desktop-icon {
 /* Per-window default sizes — all dimensions live here, not in inline HTML styles */
 #aboutWindow    { width: 650px; height: 600px; }
 #musicWindow    { width: 560px; }
+#blogWindow     { width: 620px; height: 520px; }
+#blogPostWindow { width: 680px; height: 600px; }
 #playerWindow   { width: 340px; height: 180px; }
 #videoWindow    { width: 600px; height: 430px; min-width: 400px; }
 #galleryWindow  { width: min(1100px, 95vw); height: min(850px, 90vh); }
@@ -630,6 +635,135 @@ a, .ticket-link, .desktop-icon {
 
 .ticket-link:hover {
   color: var(--link-hover);
+}
+
+/* Blog */
+#blogWindow .window-body,
+#blogPostWindow .window-body {
+  height: calc(100% - 34px);
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.blog-list {
+  display: grid;
+  gap: 10px;
+}
+
+.blog-card {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  background: #fff;
+  min-height: 115px;
+}
+
+.blog-card-media {
+  width: 130px;
+  height: 95px;
+  flex: 0 0 auto;
+}
+
+.blog-card-image,
+.blog-card-placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.blog-card-image {
+  display: block;
+  object-fit: cover;
+}
+
+.blog-card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e5e5;
+  border: 1px solid #c0c0c0;
+  box-sizing: border-box;
+}
+
+.blog-card-placeholder img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  opacity: 0.55;
+  filter: grayscale(0.35);
+}
+
+.blog-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.blog-card h3,
+.blog-post h2 {
+  margin: 0 0 5px;
+}
+
+.blog-meta {
+  margin: 0 0 10px;
+  color: #555;
+  font-size: 13px;
+}
+
+.blog-read-button,
+.blog-back-button,
+.blog-share-button {
+  min-height: 28px;
+}
+
+.blog-back-button {
+  margin-bottom: 10px;
+}
+
+.blog-share-button {
+  margin-bottom: 10px;
+}
+
+.blog-featured-image {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  margin: 10px 0 16px;
+  object-fit: contain;
+  background: #ddd;
+}
+
+.blog-prose {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.blog-prose h1,
+.blog-prose h2,
+.blog-prose h3 {
+  margin: 18px 0 8px;
+}
+
+.blog-prose pre,
+.blog-prose code {
+  font-family: "Fixedsys", "Courier New", monospace;
+}
+
+.blog-prose pre {
+  overflow-x: auto;
+  padding: 8px;
+  background: #fff;
+  border: 2px inset #dfdfdf;
+}
+
+.blog-prose blockquote {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 4px solid #808080;
+  color: #444;
+}
+
+.blog-error {
+  color: #c00;
 }
 
 /* Contact Form */

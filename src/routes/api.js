@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs').promises;
 const config = require('../config');
+const { renderMarkdown } = require('../lib/markdown');
 
 const router = express.Router();
 
@@ -58,6 +59,58 @@ module.exports = (db) => {
         try {
             res.json({ releases: db.getReleases() });
         } catch (error) {
+            next(error);
+        }
+    });
+
+    router.get('/blog-posts', (req, res, next) => {
+        try {
+            const posts = db.getBlogPosts().map((post) => ({
+                id: post.id,
+                title: post.title,
+                author: post.author,
+                image: post.image,
+                publishedAt: post.publishedAt
+            }));
+            res.json({ posts });
+        } catch (error) {
+            next(error);
+        }
+    });
+
+    router.get('/blog-posts/:id', (req, res, next) => {
+        try {
+            const id = Number.parseInt(req.params.id, 10);
+            if (!Number.isInteger(id)) return res.status(400).json({ error: 'Identificador invàlid' });
+            const post = db.getBlogPostById(id);
+            if (!post) return res.status(404).json({ error: 'Entrada no trobada' });
+            res.json({
+                post: {
+                    id: post.id,
+                    title: post.title,
+                    author: post.author,
+                    image: post.image,
+                    publishedAt: post.publishedAt,
+                    bodyHtml: renderMarkdown(post.body)
+                }
+            });
+        } catch (error) {
+            next(error);
+        }
+    });
+
+    router.get('/blog-images/:filename', async (req, res, next) => {
+        try {
+            const filename = req.params.filename;
+            if (!filename || !/^[A-Za-z0-9_-]+\.(?:jpe?g|png|webp|gif)$/i.test(filename)) {
+                return res.status(400).json({ error: 'Nom de fitxer invàlid' });
+            }
+            const filePath = path.join(config.uploads.blogImagesPath, filename);
+            await fs.access(filePath);
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+            res.sendFile(path.resolve(filePath));
+        } catch (error) {
+            if (error.code === 'ENOENT') return res.status(404).json({ error: 'No trobat' });
             next(error);
         }
     });

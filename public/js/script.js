@@ -32,6 +32,11 @@ function escapeHtml(text) {
   });
 }
 
+function getSharedBlogPostId() {
+  const id = Number.parseInt(new URLSearchParams(window.location.search).get("blog"), 10);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
 /**
  * Main DemaOS class - handles the desktop environment simulation
  */
@@ -72,6 +77,8 @@ class DemaOS {
     this.galleryReadyCallbacks = [];
     this.galleryDataReady = false;
     this.galleryLoadSucceeded = null;
+    this.blogPosts = [];
+    this.blogLoaded = false;
 
     this.init();
   }
@@ -97,6 +104,14 @@ class DemaOS {
     // Initialize new features
     this.setupScreensaver();
     this.setupMediaPlayer();
+
+    const sharedBlogPostId = getSharedBlogPostId();
+    const isMobile = window.matchMedia(
+      "(max-width: 900px), (hover: none) and (pointer: coarse)",
+    ).matches;
+    if (sharedBlogPostId && !isMobile) {
+      setTimeout(() => this.openBlogPost(sharedBlogPostId, { updateHistory: false }), 0);
+    }
   }
 
   showBootScreen() {
@@ -316,6 +331,7 @@ class DemaOS {
     const windowHandlers = {
       countdown: () => this.startCountdown(),
       gallery: () => this._initializeGalleryWindow(),
+      blog: () => this.loadBlogPosts(),
     };
 
     const handler = windowHandlers[windowId];
@@ -407,6 +423,11 @@ class DemaOS {
     windowElement.style.display = "none";
     this.windows.delete(windowId);
     this.removeFromTaskbar(windowId);
+    if (windowId === "blogPost" && getSharedBlogPostId()) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("blog");
+      window.history.replaceState({}, "", url);
+    }
 
     if (this.activeWindow === windowElement) {
       this.activeWindow = null;
@@ -1573,6 +1594,143 @@ DemaOS.prototype.updateTourWindow = function (upcoming, past, isError) {
   }
 
   tourDatesContainer.innerHTML = html;
+};
+
+function formatBlogDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("ca-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
+
+DemaOS.prototype.loadBlogPosts = async function (force = false) {
+  const container = document.getElementById("blogContent");
+  if (!container || (this.blogLoaded && !force)) return;
+  container.innerHTML = '<p class="window-text">Carregant entrades...</p>';
+  try {
+    const response = await fetch("/api/blog-posts", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    this.blogPosts = Array.isArray(data.posts) ? data.posts : [];
+    this.blogLoaded = true;
+    this.renderBlogPosts();
+  } catch (error) {
+    console.error("No s'han pogut carregar les entrades del blog:", error);
+    container.innerHTML =
+      '<p class="window-text blog-error">No s’han pogut carregar les entrades. Torna-ho a provar més tard.</p>';
+  }
+};
+
+DemaOS.prototype.renderBlogPosts = function () {
+  const container = document.getElementById("blogContent");
+  if (!container) return;
+  if (!this.blogPosts.length) {
+    container.innerHTML = '<p class="window-text">Encara no hi ha cap entrada publicada.</p>';
+    return;
+  }
+  container.innerHTML = `
+    <div class="blog-list">
+      ${this.blogPosts.map((post) => `
+        <article class="blog-card sunken-panel">
+          <div class="blog-card-media">
+            ${post.image
+              ? `<img class="blog-card-image" src="${escapeHtml(post.image)}" alt="">`
+              : '<div class="blog-card-placeholder" aria-hidden="true"><img src="/assets/directory_fonts_shortcut-4.png" alt=""></div>'}
+          </div>
+          <div class="blog-card-copy">
+            <h3>${escapeHtml(post.title || "")}</h3>
+            <p class="blog-meta">${escapeHtml(post.author || "")} · ${escapeHtml(formatBlogDate(post.publishedAt))}</p>
+            <button type="button" class="blog-read-button" data-blog-post-id="${Number(post.id)}">Llegir l’entrada</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
+  container.querySelectorAll("[data-blog-post-id]").forEach((button) => {
+    button.addEventListener("click", () => this.openBlogPost(Number(button.dataset.blogPostId)));
+  });
+};
+
+DemaOS.prototype.openBlogPost = async function (postId, options = {}) {
+  const isMobile = window.matchMedia(
+    "(max-width: 900px), (hover: none) and (pointer: coarse)",
+  ).matches;
+  const listContainer = document.getElementById("blogContent");
+  const detailContainer = isMobile
+    ? listContainer
+    : document.getElementById("blogPostContent");
+  if (!detailContainer) return;
+  detailContainer.innerHTML = '<p class="window-text">Carregant l’entrada...</p>';
+  if (!isMobile) this.openWindow("blogPost");
+  try {
+    const response = await fetch(`/api/blog-posts/${postId}`, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { post } = await response.json();
+    if (options.updateHistory !== false) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("blog", String(post.id));
+      window.history.pushState({ blogPostId: post.id }, "", url);
+    }
+    const title = document.getElementById("blogPostWindowTitle");
+    if (title) title.textContent = `${post.title} - El Blog`;
+    detailContainer.innerHTML = `
+      ${isMobile ? '<button type="button" class="blog-back-button">← Tornar a les entrades</button>' : ""}
+      <article class="blog-post">
+        <h2>${escapeHtml(post.title || "")}</h2>
+        <p class="blog-meta">${escapeHtml(post.author || "")} · ${escapeHtml(formatBlogDate(post.publishedAt))}</p>
+        <button type="button" class="blog-share-button">Compartir l’entrada</button>
+        ${post.image ? `<img class="blog-featured-image" src="${escapeHtml(post.image)}" alt="">` : ""}
+        <div class="blog-prose">${post.bodyHtml || ""}</div>
+      </article>
+    `;
+    const backButton = detailContainer.querySelector(".blog-back-button");
+    if (backButton) {
+      backButton.addEventListener("click", () => {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("blog");
+        window.history.pushState({}, "", url);
+        this.renderBlogPosts();
+      });
+    }
+    const shareButton = detailContainer.querySelector(".blog-share-button");
+    if (shareButton) {
+      shareButton.addEventListener("click", () => this.shareBlogPost(post, shareButton));
+    }
+  } catch (error) {
+    console.error("No s'ha pogut carregar l'entrada:", error);
+    detailContainer.innerHTML =
+      '<p class="window-text blog-error">No s’ha pogut carregar aquesta entrada.</p>';
+  }
+};
+
+DemaOS.prototype.shareBlogPost = async function (post, button) {
+  const shareUrl = new URL(window.location.href);
+  shareUrl.searchParams.set("blog", String(post.id));
+  const payload = {
+    title: post.title,
+    text: `${post.title} — El Blog de Demà`,
+    url: shareUrl.toString(),
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(payload);
+      return;
+    }
+    await navigator.clipboard.writeText(payload.url);
+    const originalText = button.textContent;
+    button.textContent = "Enllaç copiat!";
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 1800);
+  } catch (error) {
+    if (error?.name !== "AbortError") {
+      window.prompt("Copia l’enllaç de l’entrada:", payload.url);
+    }
+  }
 };
 
 // Load countdown data from backend

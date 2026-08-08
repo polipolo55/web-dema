@@ -412,6 +412,30 @@
         max-height: none !important;
     }
 
+    #blogWindow .window-body {
+        height: auto;
+        overflow: visible;
+        padding: 10px;
+    }
+
+    .blog-card {
+        align-items: stretch;
+    }
+
+    .blog-card-media {
+        width: 105px;
+        height: 90px;
+    }
+
+    .blog-card-placeholder img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .blog-featured-image {
+        max-height: none;
+    }
+
     #tourWindow .tour-dates {
         margin: 24px 0 !important;
         height: auto !important;

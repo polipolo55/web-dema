@@ -27,7 +27,7 @@ EXPOSE 3000
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Single volume for DB and uploads (gallery, tracks under /app/data)
+# Single volume for the DB and all uploads (gallery, tracks, covers, blog)
 VOLUME ["/app/data"]
 
 CMD ["node", "server.js"]

@@ -103,6 +103,21 @@ function runSchema(db) {
     `);
 
     db.exec(`
+        CREATE TABLE IF NOT EXISTS blog_posts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            author TEXT NOT NULL,
+            body TEXT NOT NULL,
+            image TEXT,
+            image_mime TEXT,
+            published INTEGER NOT NULL DEFAULT 0,
+            published_at DATETIME,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    `);
+
+    db.exec(`
         CREATE TABLE IF NOT EXISTS release_songs (
             release_id INTEGER NOT NULL REFERENCES releases(id) ON DELETE CASCADE,
             song_id INTEGER NOT NULL REFERENCES songs(id) ON DELETE CASCADE,

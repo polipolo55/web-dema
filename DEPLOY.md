@@ -6,12 +6,16 @@
   - Database file: `./data/band.db` (relative to project root).
   - Gallery files: `./public/assets/gallery`
   - Track files: `./public/assets/audio/tracks`
+  - Release covers: `./public/assets/covers`
+  - Blog images: `./public/assets/blog`
   - Created automatically on first run if missing.
 
 - **Production** (`NODE_ENV=production`), e.g. on your Oracle VM:
   - Database file: `/app/data/band.db` (or `DATABASE_PATH` if set).
   - Gallery files: `/app/data/gallery` (or `GALLERY_PATH`).
   - Track files: `/app/data/tracks` (or `TRACKS_PATH`).
+  - Release covers: `/app/data/covers` (or `COVERS_PATH`).
+  - Blog images: `/app/data/blog` (or `BLOG_IMAGES_PATH`).
   - The app creates the directory and empty DB only if they do not exist.
 
 **Your data is never replaced when you deploy.**
@@ -32,6 +36,8 @@ Set these in `.env` (or export before starting the app).
 | `DATABASE_PATH` | No | SQLite DB path. Default: `./data/band.db` (dev), `/app/data/band.db` (prod). |
 | `GALLERY_PATH` | No | Gallery uploads directory. Default: `./public/assets/gallery` (dev), `/app/data/gallery` (prod). |
 | `TRACKS_PATH` | No | Audio tracks directory. Default: `./public/assets/audio/tracks` (dev), `/app/data/tracks` (prod). |
+| `COVERS_PATH` | No | Release cover directory. Default: `./public/assets/covers` (dev), `/app/data/covers` (prod). |
+| `BLOG_IMAGES_PATH` | No | Blog image directory. Default: `./public/assets/blog` (dev), `/app/data/blog` (prod). |
 | `ADMIN_SESSION_SECRET` | No | Secret for signed session cookie. Defaults to `ADMIN_PASSWORD`. |
 | `ADMIN_SESSION_COOKIE_NAME` | No | Cookie name. Default: `dema_admin_session`. |
 | `ADMIN_SESSION_TTL_MS` | No | Session TTL in ms. Default: 8 hours. |
@@ -42,7 +48,7 @@ Set these in `.env` (or export before starting the app).
 ## Data directory
 
 - In production the app expects a writable data directory (e.g. `/app/data`).
-- The app creates `band.db`, `gallery/`, and `tracks/` inside that directory on startup if they do not exist.
+- The app creates `band.db`, `gallery/`, `tracks/`, `covers/`, and `blog/` inside that directory on startup if they do not exist.
 - Ensure the process user has read/write access to the data directory.
 
 ## Health check

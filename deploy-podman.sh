@@ -113,8 +113,8 @@ ENVEOF
 fi
 ok ".env exists (not modified)"
 
-# Ensure data subdirectories exist
-mkdir -p "$DATA_DIR"/{gallery,tracks}
+# Ensure every persistent upload directory exists on the host
+mkdir -p "$DATA_DIR"/{gallery,tracks,covers,blog}
 
 # ── 7. Build container image ────────────────────────────────────────────
 step "Container build"
