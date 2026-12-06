@@ -1,21 +1,34 @@
+# Dependencies and build output
 node_modules
 build
-npm-debug.log
+
+# Environment and secrets
 .env
 .env.local
 .env.*.local
-.DS_Store
 privat
-*.log
-*.tmp
-*.backup
-*~
-Thumbs.db
 
 # SQLite database files
 data/band.db
 data/band.db-shm
 data/band.db-wal
+backups/
 
-# Runtime blog uploads
+# Local upload folders (development only; production stores uploads outside the repo)
 public/assets/blog/
+public/assets/gallery/
+public/assets/covers/
+public/assets/audio/
+
+# Editor and agent local settings
+.claude/settings.local.json
+.vscode/
+
+# Logs and OS/editor junk
+npm-debug.log
+*.log
+*.tmp
+*.backup
+*~
+.DS_Store
+Thumbs.db
