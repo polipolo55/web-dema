@@ -90,7 +90,7 @@ function createAdminClient() {
         } catch (_) {
             // Not JSON.
         }
-        return { status: res.status, data, text };
+        return { status: res.status, data, text, contentType: res.headers.get('content-type') || '' };
     };
 }
 
@@ -159,7 +159,9 @@ const adminSteps = [
                 200,
                 'upload cover'
             );
-            expectStatus(await api('GET', withCover.release.cover), 200, 'serve cover');
+            const cover = await api('GET', withCover.release.cover);
+            expectStatus(cover, 200, 'serve cover');
+            if (cover.contentType !== 'image/png') throw new Error(`cover served as "${cover.contentType}"`);
             expectStatus(await api('DELETE', `/admin/api/releases/${release.id}`), 200, 'delete release');
             expectStatus(await api('DELETE', `/admin/api/songs/${song.id}`), 200, 'delete song');
         }
