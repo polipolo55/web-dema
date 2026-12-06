@@ -1,11 +1,19 @@
 {
   "name": "dema-os-website",
-  "version": "1.0.1",
+  "version": "1.1.0",
+  "private": true,
   "description": "Pàgina web estilo OS retro per la banda Demà (feta amb amor i cerveses)",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
+    "check": "node scripts/check-syntax.js",
+    "smoke": "node scripts/smoke-test.js",
+    "test": "npm run check && npm run smoke",
+    "db:check": "node scripts/test-database.js",
     "backup": "node scripts/backup-db.js",
     "cleanup-photos": "node scripts/cleanup-orphaned-photos.js",
     "migrate-json-db": "node scripts/migrate-json-to-db.js --source=./data/band-info.json --if-empty --backup"
@@ -26,19 +34,16 @@
     "type": "git",
     "url": "https://github.com/polipolo55/web-dema"
   },
-  "homepage": "https://demaband.cat",
+  "homepage": "https://demabcn.cat",
   "dependencies": {
     "better-sqlite3": "^12.10.0",
     "cookie-session": "^2.1.1",
     "dotenv": "^17.2.1",
-    "express": "^4.18.2",
-    "express-rate-limit": "^7.1.5",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.5.1",
     "marked": "^18.0.9",
-    "multer": "^2.0.2",
-    "sanitize-html": "^2.17.5"
-  },
-  "devDependencies": {
-    "serve": "^14.2.0"
+    "multer": "^2.5.0",
+    "sanitize-html": "^2.18.2"
   },
   "browserslist": [
     "> 1%",

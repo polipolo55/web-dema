@@ -50,10 +50,11 @@ async function createDb() {
 
     async function createBackup() {
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-        const backupDir = path.join(process.cwd(), 'backups');
+        // Kept next to the database so backups survive redeploys of the app folder.
+        const backupDir = config.backup.path || path.join(path.dirname(dbPath), 'backups');
         const backupPath = path.join(backupDir, `band-backup-${timestamp}.db`);
         await fs.mkdir(backupDir, { recursive: true });
-        await fs.copyFile(dbPath, backupPath);
+        await db.backup(backupPath);
         return backupPath;
     }
 

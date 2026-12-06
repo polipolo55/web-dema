@@ -18,24 +18,6 @@ if (!ADMIN_PASSWORD) {
     console.warn('⚠️  WARNING: ADMIN_PASSWORD environment variable not set. Admin write actions will be blocked.');
 }
 
-// Middleware
-app.use(express.json({ limit: config.server.jsonBodyLimit }));
-app.use(cookieSessionMiddleware);
-
-const noStoreCacheValue = 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0';
-app.use(express.static(STATIC_ROOT, {
-    setHeaders: (res, filePath) => {
-        const lower = String(filePath || '').toLowerCase();
-        if (lower.endsWith('.html') || lower.endsWith('.js') || lower.endsWith('.css')) {
-            res.setHeader('Cache-Control', noStoreCacheValue);
-            res.setHeader('Pragma', 'no-cache');
-            res.setHeader('Expires', '0');
-            res.setHeader('Surrogate-Control', 'no-store');
-        }
-    }
-}));
-app.use(rateLimit);
-
 // Security headers
 app.use((req, res, next) => {
     const cspDirectives = [
@@ -64,6 +46,24 @@ app.use((req, res, next) => {
     }
     next();
 });
+
+// Middleware
+app.use(express.json({ limit: config.server.jsonBodyLimit }));
+app.use(cookieSessionMiddleware);
+
+const noStoreCacheValue = 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0';
+app.use(express.static(STATIC_ROOT, {
+    setHeaders: (res, filePath) => {
+        const lower = String(filePath || '').toLowerCase();
+        if (lower.endsWith('.html') || lower.endsWith('.js') || lower.endsWith('.css')) {
+            res.setHeader('Cache-Control', noStoreCacheValue);
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+            res.setHeader('Surrogate-Control', 'no-store');
+        }
+    }
+}));
+app.use(rateLimit);
 
 // Prevent stale API data behind browser/proxy caches
 app.use('/api', (req, res, next) => {
