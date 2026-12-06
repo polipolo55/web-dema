@@ -204,6 +204,7 @@ module.exports = (db) => {
             const coversPath = config.uploads?.coversPath || path.join(process.cwd(), 'public', 'assets', 'covers');
             const filePath = path.join(coversPath, filename);
             await fs.access(filePath);
+            res.type(path.extname(filename) || 'application/octet-stream');
             res.setHeader('Cache-Control', 'public, max-age=86400');
             const { createReadStream } = require('fs');
             createReadStream(filePath).pipe(res);
