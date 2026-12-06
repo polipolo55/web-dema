@@ -64,6 +64,9 @@ function buildConfig() {
         database: {
             path: process.env.DATABASE_PATH || inferDefaultDatabasePath(nodeEnv)
         },
+        backup: {
+            path: process.env.BACKUP_PATH || ''
+        },
         uploads: {
             galleryPath: process.env.GALLERY_PATH || inferDefaultGalleryPath(nodeEnv),
             tracksPath: process.env.TRACKS_PATH || inferDefaultTracksPath(nodeEnv),

@@ -1,3 +1,4 @@
+const path = require('path');
 const { createDb } = require('../src/db');
 
 async function main() {
@@ -15,22 +16,26 @@ async function main() {
 
         const fs = require('fs').promises;
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+        const backupDir = path.dirname(backupPath);
 
         await fs.writeFile(
-            `./backups/tours-backup-${timestamp}.json`,
+            path.join(backupDir, `tours-backup-${timestamp}.json`),
             JSON.stringify({ tours }, null, 2)
         );
 
         await fs.writeFile(
-            `./backups/countdown-backup-${timestamp}.json`,
+            path.join(backupDir, `countdown-backup-${timestamp}.json`),
             JSON.stringify({ release: countdown }, null, 2)
         );
 
-        console.log(`✅ JSON backups also created in ./backups/`);
+        console.log(`✅ JSON backups also created in ${backupDir}`);
 
     } finally {
         db.close();
     }
 }
 
-main().catch(console.error);
+main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+});
