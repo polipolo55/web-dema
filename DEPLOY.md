@@ -13,8 +13,9 @@ The site runs as a Node.js app on a **Hostinger Business** shared hosting accoun
 - Build settings: Node.js 22, app type Express, entry file `server.js`, no build command,
   root directory `public_html` (the default).
 
-Hostinger does not wait for CI, so always go through a pull request (see the workflow in the
-README) and only merge when CI is green.
+Hostinger does not wait for CI itself; instead `main` is protected on GitHub so it only changes
+through a pull request whose CI check ("Syntax, smoke test and audit") has passed. Releases are
+pull requests from `dev` into `main` (see the workflow in the README).
 
 ### Rolling back
 

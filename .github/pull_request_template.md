@@ -8,4 +8,4 @@
 - [ ] Tried the site locally (`npm run dev`) if the frontend changed
 - [ ] Database changes are additive migrations (nothing is dropped or wiped)
 
-> Merging into `main` deploys to demabcn.cat automatically.
+> Feature work targets `dev`. Merging into `main` deploys to demabcn.cat automatically.

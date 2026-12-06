@@ -36,14 +36,23 @@ All of these are gitignored.
 
 ## Workflow
 
-`main` is what's live: every push to it deploys to demabcn.cat within seconds.
+| Branch | Role |
+|---|---|
+| `main` | Production. Every merge deploys to demabcn.cat. Protected: changes only via pull request with green CI. |
+| `dev` | Integration (the default branch). Feature work and Dependabot updates land here first. |
+| `feature/*`, `fix/*`, `chore/*` | Short-lived work branches, created from `dev`, deleted automatically after merge. |
 
-1. Create a branch: `git switch -c feature/something`
-2. Commit and push it, then open a pull request into `main`.
-3. CI (GitHub Actions) runs `npm test` and `npm audit`; wait for it to pass.
-4. Merge the PR. Hostinger builds and restarts the site automatically.
+Day to day:
 
-Dependabot opens weekly PRs for dependency updates; they go through the same CI.
+1. Branch off `dev`: `git switch dev && git pull && git switch -c feature/something`
+2. Commit, push, and open a pull request into `dev` (the default target).
+3. CI (GitHub Actions) runs `npm test` and `npm audit`; merge once it's green.
+4. To release, open a pull request from `dev` into `main`. When CI passes, merge it; Hostinger builds
+   and restarts the site automatically.
+
+Urgent production fix: branch `fix/...` off `main`, PR it into `main`, then merge `main` back into `dev`.
+
+Dependabot opens weekly PRs against `dev`; they go through the same CI.
 
 ## Project layout
 
