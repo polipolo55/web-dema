@@ -6,7 +6,7 @@ function getDefaultWindowConfig() {
 }
 
 const ALLOWED_WINDOW_IDS = new Set([
-    'about', 'music', 'player', 'tour', 'contact', 'gallery', 'countdown',
+    'about', 'music', 'tour', 'contact', 'gallery', 'countdown',
     'recycle', 'video', 'testelis', 'blog'
 ]);
 
