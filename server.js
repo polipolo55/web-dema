@@ -49,6 +49,11 @@ app.use((req, res, next) => {
 
 // Middleware
 app.use(express.json({ limit: config.server.jsonBodyLimit }));
+// Express 5 leaves req.body undefined when there is no JSON body; handlers expect an object.
+app.use((req, res, next) => {
+    if (req.body === undefined) req.body = {};
+    next();
+});
 app.use(cookieSessionMiddleware);
 
 const noStoreCacheValue = 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0';

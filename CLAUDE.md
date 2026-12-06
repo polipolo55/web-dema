@@ -49,7 +49,7 @@ No linter is configured. Requires Node.js >= 22.12.
 ### Deployment
 
 - Hostinger Business (Node.js app) auto-deploys every push to `main`. See `DEPLOY.md`.
-- Work on branches and merge via pull request once CI (`.github/workflows/ci.yml`) passes — `main` is live.
+- Branches: `main` is production (protected, PR + green CI only), `dev` is the default integration branch. Branch work off `dev`, PR into `dev`, release with a `dev` → `main` PR. CI is `.github/workflows/ci.yml`.
 - Never commit large media (audio masters, huge images): every deploy clones the whole repo.
 
 ## Key Patterns

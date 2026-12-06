@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 function parseInteger(value, fallback) {
     const parsed = Number.parseInt(value, 10);
